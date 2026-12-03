@@ -1,0 +1,37 @@
+﻿# MeshFox 設定ファイル
+# パスは ' ' で囲めばバックスラッシュのまま書けます。/ 区切りも使えます。
+# %USERPROFILE% などの環境変数が使えます。
+
+# この端末の名前(空なら PC 名)。端末ごとに変えてください。
+device_name: ""
+
+# OneDrive 内の共有フォルダ。全端末で同じフォルダを指す必要があります。
+# このフォルダは OneDrive で「常にこのデバイスに保持」にしてください。
+# 会社用 OneDrive の場合は %OneDriveCommercial% に変えてください。
+shared_dir: '%OneDrive%\MeshFox'
+
+# この端末のローカルDB(OneDrive の外に置くこと)。通常は変更不要です。
+# local_db: '%LOCALAPPDATA%\MeshFox\sync.db'
+
+# 取り込むSQLiteのあるフォルダ(複数指定可)。
+#   path:      フォルダ
+#   name:      ログ上の識別名(省略時はフォルダ名)
+#   recursive: サブフォルダも探すか(省略時 false)
+#   patterns:  対象ファイル名(省略時 *.db *.sqlite *.sqlite3 *.db3)
+source_dirs:
+  - path: 'C:\path\to\folder\with\sqlite'
+    name: agent
+    recursive: false
+
+# 対象テーブルの絞り込み(ワイルドカード可)。空なら全テーブル。
+include_tables: []
+exclude_tables: []
+
+# 取り込み元で削除・更新された行を他端末にも反映するか
+propagate_deletes: true
+
+# 同期間隔(秒)
+interval_seconds: 30
+
+# 自端末の変更ファイルがこのサイズ(MB)を超えたら作り直して圧縮
+compact_threshold_mb: 50
